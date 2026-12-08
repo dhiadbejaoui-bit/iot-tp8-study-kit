@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP8 Study Kit — REST API with FastAPI</title>
+<style>
+:root{--bg:#0f172a;--p:#1e293b;--p2:#334155;--t:#e2e8f0;--m:#94a3b8;--c:#22d3ee;--o:#fb923c;--g:#4ade80;--r:#f87171;--y:#facc15;--pu:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px 20px 10px;max-width:1000px;margin:auto}
+h1{margin:0;font-size:30px}h1 span{color:var(--c)}
+.tag{color:var(--y);font-style:italic;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,23,42,.95);border-bottom:1px solid var(--p2)}
+nav .in{max-width:1000px;margin:auto;display:flex;gap:6px;padding:10px 20px;overflow-x:auto}
+nav button{background:var(--p);color:var(--t);border:1px solid var(--p2);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap;font-size:15px}
+nav button.on{background:var(--c);color:#0f172a;border-color:var(--c);font-weight:700}
+main{max-width:1000px;margin:auto;padding:20px}
+section{display:none}section.on{display:block}
+video{width:100%;border-radius:12px;background:#000;border:1px solid var(--p2)}
+.card{background:var(--p);border:1px solid var(--p2);border-radius:12px;padding:18px;margin:14px 0}
+.notes h1{font-size:26px}.notes h2{color:var(--c);border-bottom:1px solid var(--p2);padding-bottom:4px;margin-top:34px}.notes h3{color:var(--o)}
+.notes table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;display:block;overflow-x:auto}
+.notes th,.notes td{border:1px solid var(--p2);padding:6px 10px;text-align:left}.notes th{background:var(--p)}
+code{background:#0b1222;border:1px solid var(--p2);border-radius:5px;padding:1px 5px;font-size:.92em;color:#fde68a}
+pre{background:#0b1222;border:1px solid var(--p2);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;padding:0;color:var(--t)}
+blockquote{border-left:4px solid var(--y);margin:12px 0;padding:6px 14px;background:#1a1f2e;color:#fef3c7}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--o);color:#111;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.alt{background:var(--p2);color:var(--t)}
+select{background:var(--p);color:var(--t);border:1px solid var(--p2);border-radius:8px;padding:8px}
+.opt{display:block;width:100%;text-align:left;background:#0b1222;color:var(--t);border:1px solid var(--p2);border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.ok{border-color:var(--g);background:#14361f}.opt.bad{border-color:var(--r);background:#3a1717}
+.qtag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--p2);color:var(--c);margin-right:6px}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.bar{height:8px;background:var(--p2);border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--o);width:0}
+.score{font-size:42px;font-weight:800;color:var(--y)}
+.oq{cursor:pointer}.oq .ans{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--p2);color:#d1fae5}
+.oq.open .ans{display:block}
+.pg label{margin-right:16px;cursor:pointer}
+.status{font-weight:800;font-size:22px}
+.muted{color:var(--m)}
+input[type=text]{background:#0b1222;color:var(--t);border:1px solid var(--p2);border-radius:8px;padding:8px;font-family:ui-monospace,monospace;width:100%}
+.dl a{color:var(--c)}
+</style>
+</head>
+<body>
+<header>
+  <h1>TP8 · <span>REST API with FastAPI</span></h1>
+  <div class="muted">IoT Appli et Plates-formes · ISIMa · exam study kit</div>
+  <div class="tag">lock in bro, this TP is the one on the exam 🙏🥀</div>
+</header>
+<nav><div class="in">
+  <button data-s="video" class="on">🎬 Video</button>
+  <button data-s="notes">📘 Résumé</button>
+  <button data-s="quiz">✅ MCQ quiz</button>
+  <button data-s="open">🧠 Open questions</button>
+  <button data-s="play">🕹️ API playground</button>
+</div></nav>
+<main>
+
+<section id="video" class="on">
+  <video controls preload="metadata" src="v/tp8.mp4"></video>
+  <div class="card">
+    <b>How to study (no cap):</b>
+    <ol>
+      <li>Watch the video once (≈11 min 3 s). It starts with a refresher of TP3, TP4/5 and TP7 — the parts TP8 depends on.</li>
+      <li>Read the <b>Résumé</b> tab, especially section 0 and the memory list at the end.</li>
+      <li>Do the <b>MCQ quiz</b> until you get 90%+. Then the <b>Open questions</b>.</li>
+      <li>Play with the <b>API playground</b> to really get the status codes.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="notes"><div class="notes"><h1>📘 TP8 — Expose the device with a REST API (FastAPI) — the easy résumé</h1>
+<blockquote>
+<p>Course: <em>IoT Appli et Plates-formes</em> — ISIMa, LCS3-GLSI (Dr. Ahmed Bannour), 2026-2027.
+The exam is about TP8, but TP8 is built <strong>on top of</strong> TP3, TP4, TP5 and TP7. So part 0 is a quick refresher of what you MUST know from them. Skip it and you're cooked 💀🙏</p>
+</blockquote>
+<hr />
+<h2>🗺️ The big picture in one line</h2>
+<pre><code>TP2/TP3 device  →  TP4 MQTT broker  →  TP7 MongoDB  →  TP8 REST API  →  any app (web, mobile…)
+                         ↑                                   |
+                         └────── TP5 commands (via MQTT) ←───┘
+</code></pre>
+<p>TP8 = we put a <strong>door</strong> (the REST API) in front of everything, so any app can <strong>read the data</strong> and <strong>control the machine</strong> without knowing MQTT or MongoDB. That's the whole vibe fr.</p>
+<hr />
+<h2>0. 🔁 What you must remember from the previous TPs</h2>
+<h3>From TP3 — the machine states</h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RUNNING</code></td>
+<td>normal operation</td>
+</tr>
+<tr>
+<td><code>WARNING</code></td>
+<td>a value is getting close to a limit (ex. temperature ≥ 80 °C, vibration ≥ 3.2, pressure ≤ 4.5)</td>
+</tr>
+<tr>
+<td><code>FAULT</code></td>
+<td>critical (ex. temperature ≥ 88 °C, pressure ≤ 4.0)</td>
+</tr>
+<tr>
+<td><code>STOPPED</code></td>
+<td>stopped (in TP5, by a <code>STOP</code> command)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>FAULT rules are tested <strong>before</strong> WARNING rules, so a critical case is never hidden.</li>
+<li>Each telemetry message has a <code>"state"</code> field. ➜ <strong>TP8's <code>/events/warnings</code> route searches documents where <code>state == "WARNING"</code>.</strong></li>
+</ul>
+<h3>From TP4 — MQTT basics</h3>
+<ul>
+<li><strong>MQTT</strong> = a light "publish / subscribe" messaging system. Devices <strong>publish</strong> messages on a <strong>topic</strong>; the <strong>broker</strong> (Mosquitto, port <strong>1883</strong>) sends them to everyone <strong>subscribed</strong>.</li>
+<li><strong>Topic</strong> = an address like a folder path: <code>factory/production-line-2/machine/MCH-007/telemetry</code></li>
+<li>Wildcards (TP1): <code>+</code> = exactly one level, <code>#</code> = all levels below (only at the end).</li>
+<li><strong>QoS</strong> (Quality of Service = how sure we are the message arrives):</li>
+<li>QoS 0 = at most once (fire and forget, may be lost)</li>
+<li>QoS 1 = at least once (may arrive twice)</li>
+<li>QoS 2 = exactly once (slowest)</li>
+<li><code>client_id</code> must be <strong>unique</strong>: two clients with the same id kick each other off the broker.</li>
+<li>Library: <strong>Paho MQTT</strong> → <code>mqtt.Client(client_id=...)</code>, <code>connect()</code>, <code>publish()</code>, <code>subscribe()</code>, <code>loop_start()</code>.</li>
+</ul>
+<h3>From TP5 — commands + ACK (two-way communication)</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Direction</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.../MCH-007/telemetry</code></td>
+<td>device → broker</td>
+<td>measurements</td>
+</tr>
+<tr>
+<td><code>.../MCH-007/command</code></td>
+<td>app → device</td>
+<td>orders (START / STOP / STATUS)</td>
+</tr>
+<tr>
+<td><code>.../MCH-007/ack</code></td>
+<td>device → app</td>
+<td>acknowledgement (accusé de réception)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The device <strong>subscribes</strong> to <code>command</code> in <code>on_connect()</code>.</li>
+<li><code>on_message()</code> = <strong>validate first, act after</strong>: invalid JSON → <code>REJECTED</code>; unknown command → <code>REJECTED</code>; otherwise change state and send <code>SUCCESS</code>.</li>
+<li>Supported commands: <code>START</code> (→ RUNNING), <code>STOP</code> (→ STOPPED), <code>STATUS</code> (changes nothing, just answers with an ACK).</li>
+<li>The ACK carries the same <code>request_id</code> as the command → the app knows which command was answered.</li>
+</ul>
+<h3>From TP6 — security (TP8 says "we skipped it on purpose")</h3>
+<ul>
+<li>3 pillars: <strong>authentication</strong> (who are you? username/password, certificates), <strong>encryption</strong> (TLS, port <strong>8883</strong>), <strong>authorization</strong> (what are you allowed to do? → ACL).</li>
+<li>TP8's "towards production" box talks about the same ideas for the API.</li>
+</ul>
+<h3>From TP7 — MongoDB</h3>
+<ul>
+<li>Database <code>aiot_platform</code>, collection <code>telemetry</code>, port <strong>27017</strong>, Python library <strong>PyMongo</strong>.</li>
+<li>1 <strong>document</strong> = 1 telemetry message (JSON-like, flexible schema).</li>
+<li>Index on <code>timestamp</code> → fast "latest / sorted by time" queries.</li>
+<li><code>mqtt_to_mongodb.py</code> = <strong>ingestion service</strong>: subscribes to the telemetry topic and does <code>insert_one()</code> for each message. It <strong>decouples</strong> the device from the database.</li>
+<li>Every document gets an <code>_id</code> of type <strong>ObjectId</strong> ➜ this is why TP8 needs <code>serialize()</code>.</li>
+<li>Aggregation pipeline: <code>$match</code> (filter) + <code>$group</code> (min / max / avg, like SQL <code>GROUP BY</code>).</li>
+</ul>
+<hr />
+<h2>1. 🤔 Why a REST API?</h2>
+<p>Before TP8, only apps that "speak MQTT" or that query MongoDB directly can use the data.</p>
+<p>A <strong>REST API</strong> = a set of web addresses (URLs) that answer with JSON over <strong>HTTP</strong>. HTTP is the universal language of the web: a website, a mobile app or another service can all use it.</p>
+<p>➜ The API becomes the <strong>single entry point</strong> (point d'entrée unique):
+- it <strong>reads</strong> telemetry from <strong>MongoDB</strong> (filled by TP7),
+- it <strong>sends commands</strong> to the device through <strong>MQTT</strong> (like TP5).</p>
+<p><strong>FastAPI</strong> = a Python framework to build APIs fast. <strong>uvicorn</strong> = the server that runs it.</p>
+<p>Install: <code>pip install fastapi uvicorn pymongo paho-mqtt</code></p>
+<hr />
+<h2>2. 📁 The 4 files of TP8</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Job (simple words)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.py</code></td>
+<td>all the settings in one place (4 dictionaries)</td>
+</tr>
+<tr>
+<td><code>mongo_repository.py</code></td>
+<td>the <strong>only</strong> file that talks to MongoDB (reading)</td>
+</tr>
+<tr>
+<td><code>mqtt_commands.py</code></td>
+<td>the <strong>only</strong> file that sends MQTT commands</td>
+</tr>
+<tr>
+<td><code>api.py</code></td>
+<td>the FastAPI app: routes (URLs)</td>
+</tr>
+</tbody>
+</table>
+<h3>2.1 <code>config.py</code></h3>
+<pre><code class="language-python">DEVICE_CONFIG  = {&quot;device_id&quot;: &quot;MCH-007&quot;}
+MQTT_CONFIG    = {&quot;broker_host&quot;: &quot;localhost&quot;, &quot;broker_port&quot;: 1883, &quot;keepalive&quot;: 60,
+                  &quot;command_topic_template&quot;: &quot;factory/production-line-2/machine/{device_id}/command&quot;,
+                  &quot;qos&quot;: 0}
+MONGODB_CONFIG = {&quot;uri&quot;: &quot;mongodb://localhost:27017&quot;, &quot;database&quot;: &quot;aiot_platform&quot;, &quot;collection&quot;: &quot;telemetry&quot;}
+API_CONFIG     = {&quot;title&quot;: &quot;Enterprise AIoT Device API&quot;, &quot;version&quot;: &quot;1.0.0&quot;}
+</code></pre>
+<ul>
+<li><code>{device_id}</code> is a <strong>placeholder</strong>: <code>.format(device_id="MCH-007")</code> fills it → the same API can command <strong>any</strong> machine.</li>
+<li>Commands are sent with <strong>QoS 0</strong> here.</li>
+</ul>
+<h3>2.2 <code>mongo_repository.py</code> — the Repository pattern</h3>
+<p><strong>Repository</strong> = a class that hides the database. The API asks "give me the latest data", and doesn't care how MongoDB does it. Separation of concerns = clean code, easy to test, easy to change DB later.</p>
+<pre><code class="language-python">class TelemetryRepository:
+    def __init__(self):
+        self.client = MongoClient(MONGODB_CONFIG[&quot;uri&quot;], serverSelectionTimeoutMS=5000)
+        self.collection = self.client[...database][...collection]
+    def ping(self):      self.client.admin.command(&quot;ping&quot;)
+    def latest(self, device_id):
+        return self.collection.find_one({&quot;device_id&quot;: device_id}, sort=[(&quot;timestamp&quot;, DESCENDING)])
+    def history(self, device_id, limit=20):
+        limit = max(1, min(limit, 100))
+        return list(self.collection.find({&quot;device_id&quot;: device_id}).sort(&quot;timestamp&quot;, DESCENDING).limit(limit))
+    def warnings(self, device_id, limit=20):
+        limit = max(1, min(limit, 100))
+        return list(self.collection.find({&quot;device_id&quot;: device_id, &quot;state&quot;: &quot;WARNING&quot;})
+                    .sort(&quot;timestamp&quot;, DESCENDING).limit(limit))
+    def close(self):     self.client.close()
+</code></pre>
+<p>Key points:
+- <code>serverSelectionTimeoutMS=5000</code> → if MongoDB is down, give up after <strong>5 seconds</strong> instead of waiting forever.
+- <code>ping()</code> → checks that MongoDB is alive (used by <code>/health</code> and at startup).
+- <code>latest()</code> → <code>find_one</code> + sort by <code>timestamp</code> <strong>DESCENDING</strong> (newest first) = the most recent document. Returns <code>None</code> if nothing.
+- <code>history()</code> → newest first, at most <code>limit</code> docs.
+- <code>max(1, min(limit, 100))</code> = <strong>clamp</strong>: forces limit between 1 and 100 (protection against <code>limit=1000000</code>).
+- <code>warnings()</code> → same as history but adds the filter <code>"state": "WARNING"</code> (TP3 states!).</p>
+<h3>2.3 <code>mqtt_commands.py</code> — <code>MQTTCommandPublisher</code></h3>
+<pre><code class="language-python">class MQTTCommandPublisher:
+    def __init__(self):
+        self.connected = False
+        self.client = mqtt.Client(client_id=&quot;aiot-restapi&quot;)
+        self.client.on_connect = self._on_connect
+        self.client.connect(host, port, keepalive)
+        self.client.loop_start()
+    def _on_connect(self, client, userdata, flags, rc):
+        self.connected = (rc == 0)
+    def send_command(self, device_id, command, reason=None):
+        if not self.connected: raise RuntimeError(&quot;Broker MQTT non connecté.&quot;)
+        correlation_id = f&quot;CMD-{uuid.uuid4().hex[:10].upper()}&quot;
+        payload = {&quot;command&quot;: command.upper(), &quot;correlation_id&quot;: correlation_id}
+        if reason: payload[&quot;reason&quot;] = reason
+        topic = MQTT_CONFIG[&quot;command_topic_template&quot;].format(device_id=device_id)
+        self.client.publish(topic, json.dumps(payload), qos=MQTT_CONFIG[&quot;qos&quot;])
+        return {&quot;topic&quot;: topic, &quot;correlation_id&quot;: correlation_id, &quot;command&quot;: command.upper()}
+    def close(self):
+        self.client.loop_stop(); self.client.disconnect()
+</code></pre>
+<p>Key points:
+- <code>client_id="aiot-restapi"</code> → its <strong>own</strong> id, different from the device (<code>MCH-007</code>). Same id = they'd kick each other out.
+- <code>loop_start()</code> → runs the MQTT network loop in a <strong>background thread</strong>, so the API isn't blocked. (Compare TP7 <code>loop_forever()</code> which <strong>blocks</strong>.)
+- <code>_on_connect</code>: <code>rc == 0</code> means connection OK → <code>connected = True</code>.
+- <code>correlation_id</code> like <code>CMD-3F9A0B12C4</code> → a unique id to <strong>follow</strong> (trace) a command.
+- Same idea as TP5's <code>command_publisher.py</code>, but triggered by an <strong>HTTP call</strong> instead of the keyboard.</p>
+<blockquote>
+<p>⚠️ <strong>Sneaky detail (bonus points):</strong> TP5's device reads <code>request_id</code> from the command, but TP8's API sends <code>correlation_id</code>. So the device doesn't find <code>request_id</code> and makes a new random one with <code>uuid4()</code> → the ACK won't carry the API's id. Easy fix: send the id under the name the device expects (<code>request_id</code>), or make the device read both. Spotting this = big brain 🧠</p>
+</blockquote>
+<h3>2.4 <code>api.py</code> — the FastAPI app</h3>
+<p><strong>a) <code>lifespan</code> — start &amp; stop</strong></p>
+<pre><code class="language-python">@asynccontextmanager
+async def lifespan(app):
+    global repository, command_publisher
+    repository = TelemetryRepository(); repository.ping()
+    command_publisher = MQTTCommandPublisher()
+    yield                       # ← the API is running here
+    command_publisher.close(); repository.close()
+app = FastAPI(title=..., version=..., lifespan=lifespan)
+</code></pre>
+<ul>
+<li>Code <strong>before</strong> <code>yield</code> = runs once at <strong>startup</strong> (connect to MongoDB + MQTT).</li>
+<li>Code <strong>after</strong> <code>yield</code> = runs once at <strong>shutdown</strong> (close connections cleanly).</li>
+<li>Connections are created <strong>once</strong>, not on every request (that would be slow af).</li>
+</ul>
+<p><strong>b) <code>serialize(doc)</code></strong>
+MongoDB's <code>_id</code> is an <strong>ObjectId</strong>, which JSON doesn't understand → we convert it with <code>str()</code>. Returns <code>None</code> if the doc is empty.</p>
+<p><strong>c) The routes</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>URL</th>
+<th>What it does</th>
+<th>Errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>is MongoDB OK? is MQTT OK?</td>
+<td>— (always answers, says "degraded")</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/devices/{device_id}/telemetry/latest</code></td>
+<td>last measurement</td>
+<td><strong>404</strong> if no data</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/devices/{device_id}/telemetry?limit=10</code></td>
+<td>recent history</td>
+<td><strong>422</strong> if limit &lt; 1 or &gt; 100</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/devices/{device_id}/events/warnings</code></td>
+<td>only WARNING docs</td>
+<td><strong>422</strong> if bad limit</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/devices/{device_id}/commands</code></td>
+<td>send START/STOP/STATUS</td>
+<td><strong>400</strong> bad command, <strong>503</strong> broker down</td>
+</tr>
+</tbody>
+</table>
+<p>Vocabulary:
+- <code>{device_id}</code> = <strong>path parameter</strong> (part of the URL path).
+- <code>?limit=10</code> = <strong>query parameter</strong> (after the <code>?</code>). <code>Query(20, ge=1, le=100)</code> → default 20, ge = "greater or equal" 1, le = "less or equal" 100. FastAPI checks it <strong>automatically</strong> and answers <strong>422</strong> if wrong.
+- History/warnings answer <code>{"device_id", "count", "records": [...]}</code>.</p>
+<p><strong>d) <code>/health</code> logic</strong></p>
+<pre><code class="language-python">mongo = &quot;healthy&quot; if ping works else &quot;unavailable&quot;
+mqtt  = &quot;healthy&quot; if command_publisher and command_publisher.connected else &quot;unavailable&quot;
+status = &quot;healthy&quot; if mongo == mqtt == &quot;healthy&quot; else &quot;degraded&quot;
+</code></pre>
+<p>➜ <strong>Exam classic:</strong> broker stopped, MongoDB OK →
+<code>{"status": "degraded", "services": {"mongodb": "healthy", "mqtt": "unavailable"}}</code></p>
+<p><strong>e) POST <code>/commands</code> + Pydantic</strong></p>
+<pre><code class="language-python">class CommandRequest(BaseModel):
+    command: str = Field(..., description=&quot;START, STOP ou STATUS&quot;)   # ... = required
+    reason: Optional[str] = None                                     # optional
+
+@app.post(&quot;/devices/{device_id}/commands&quot;)
+def send_command(device_id: str, request: CommandRequest):
+    command = request.command.upper().strip()
+    if command not in {&quot;START&quot;, &quot;STOP&quot;, &quot;STATUS&quot;}: raise HTTPException(400, ...)
+    try:    result = command_publisher.send_command(device_id, command, request.reason)
+    except Exception as exc: raise HTTPException(503, str(exc))
+    return {&quot;status&quot;: &quot;accepted&quot;, &quot;message&quot;: &quot;Commande publiée sur MQTT.&quot;, **result}
+</code></pre>
+<ul>
+<li><strong>Pydantic</strong> <code>BaseModel</code> = describes the JSON body; FastAPI validates it (missing <code>command</code> → <strong>422</strong>).</li>
+<li><code>.upper().strip()</code> → <code>" stop "</code> becomes <code>"STOP"</code>.</li>
+<li><strong>Validate before acting</strong> (same rule as TP5).</li>
+<li><code>"accepted"</code> = "I <strong>published</strong> it on MQTT", <strong>NOT</strong> "the machine executed it". The real confirmation is the <strong>ACK</strong> on the <code>ack</code> topic (TP5). Don't mix those up, that's a trap 🪤</li>
+<li><code>**result</code> = unpacks the dict (adds topic, correlation_id, command into the response).</li>
+</ul>
+<hr />
+<h2>3. 🌐 HTTP cheat sheet</h2>
+<p><strong>GET vs POST</strong> (the TP's simple rule)
+- <strong>GET</strong> = <em>look</em> at data, <strong>no side effect</strong> (history, latest, warnings). Can be cached, bookmarked, re-sent safely.
+- <strong>POST</strong> = <em>do</em> something that <strong>changes</strong> stuff on the device (send a command).
+- Why not GET for a command? A browser, a cache or a link preview may call GET by itself → the machine could stop by accident. Ain't no way 😭</p>
+<p><strong>Status codes</strong>
+| Code | Meaning | In TP8 |
+|---|---|---|
+| 200 | OK | normal answer |
+| 400 | Bad Request (your request is wrong) | command not START/STOP/STATUS |
+| 404 | Not Found | no telemetry for this device |
+| 422 | Unprocessable Entity (validation failed) | auto by FastAPI: bad <code>limit</code>, missing <code>command</code> |
+| 503 | Service Unavailable (a dependency is down) | MQTT broker not connected |</p>
+<hr />
+<h2>4. ▶️ How to run &amp; test</h2>
+<p>3 terminals:
+1. <code>python mqtt_to_mongodb.py</code> (TP7 ingestion)
+2. <code>python device_two_way.py</code> (TP5 device)
+3. <code>uvicorn api:app --reload</code> (the API) — <code>api</code> = file <code>api.py</code>, <code>app</code> = the FastAPI object, <code>--reload</code> = restart when code changes.</p>
+<p>Then open <strong>http://127.0.0.1:8000/docs</strong> → <strong>Swagger UI</strong>, an interactive doc generated <strong>automatically</strong> (no HTML to write). Port <strong>8000</strong> is uvicorn's default.</p>
+<p>Test scenario:
+1. <code>GET /health</code> → both "healthy"
+2. <code>GET /devices/MCH-007/telemetry/latest</code>
+3. <code>GET /devices/MCH-007/telemetry?limit=10</code>
+4. <code>GET /devices/MCH-007/events/warnings</code>
+5. <code>POST /devices/MCH-007/commands</code> body <code>{"command": "STOP", "reason": "Test maintenance"}</code>
+6. <code>POST</code> START → watch terminal 2 change state.</p>
+<p>Same thing with curl:</p>
+<pre><code class="language-bash">curl http://127.0.0.1:8000/health
+curl -X POST http://127.0.0.1:8000/devices/MCH-007/commands \
+     -H &quot;Content-Type: application/json&quot; -d '{&quot;command&quot;:&quot;STOP&quot;,&quot;reason&quot;:&quot;Test maintenance&quot;}'
+</code></pre>
+<hr />
+<h2>5. 🏭 Towards production (skipped in the TP on purpose)</h2>
+<p>authentication · authorization · TLS (HTTPS) · rate limiting (limit requests per client) · secrets management (no passwords in code) · audit logging (who did what, when).</p>
+<hr />
+<h2>6. ✅ Answers to the TP's verification questions</h2>
+<ol>
+<li><strong>Why separate <code>mongo_repository.py</code> from <code>api.py</code>?</strong> Separation of concerns: routes handle HTTP, the repository handles the DB. Cleaner, reusable, easy to test (fake repository), and we can change the database without touching the routes.</li>
+<li><strong>Why POST and not GET for the command?</strong> The command has a side effect (changes the machine state). GET must be safe (read-only) and may be repeated/cached/pre-fetched automatically.</li>
+<li><strong><code>/health</code> with broker down but MongoDB up?</strong> <code>{"status": "degraded", "services": {"mongodb": "healthy", "mqtt": "unavailable"}}</code>.</li>
+</ol>
+<hr />
+<h2>7. 🧠 Last-minute memory list (no cap, learn these)</h2>
+<ul>
+<li>Ports: MQTT <strong>1883</strong>, MQTT+TLS <strong>8883</strong>, MongoDB <strong>27017</strong>, uvicorn <strong>8000</strong></li>
+<li>Swagger: <strong>/docs</strong></li>
+<li>Launch: <code>uvicorn api:app --reload</code></li>
+<li>Limit: default <strong>20</strong>, between <strong>1</strong> and <strong>100</strong></li>
+<li>Timeout Mongo: <strong>5000 ms</strong></li>
+<li>API's MQTT client_id: <strong>aiot-restapi</strong> · command QoS: <strong>0</strong></li>
+<li>Command id format: <code>CMD-</code> + 10 hex chars (uppercase)</li>
+<li>Commands allowed: <strong>START, STOP, STATUS</strong></li>
+<li><code>/health</code> → <code>healthy</code> only if <strong>both</strong> OK, else <code>degraded</code></li>
+<li><code>latest</code> 404 · bad command 400 · bad limit 422 · broker down 503</li>
+<li><code>serialize</code> = ObjectId → str</li>
+<li><code>lifespan</code> = before <code>yield</code> startup, after <code>yield</code> shutdown</li>
+<li><code>loop_start()</code> = background thread, non-blocking</li>
+</ul></div></section>
+
+<section id="quiz">
+  <div class="card row">
+    <label>Topic:
+      <select id="qf"><option value="all">Everything</option><option value="TP8">TP8 only</option><option value="old">Previous TPs only</option></select>
+    </label>
+    <button class="btn" id="qstart">Start / restart (shuffled)</button>
+    <span class="muted" id="qcount"></span>
+  </div>
+  <div id="qbox"></div>
+</section>
+
+<section id="open">
+  <div class="card muted">Answer in your head (or on paper) first, then click the card to see the model answer. Peeking first = instant cooked 💀</div>
+  <div id="obox"></div>
+</section>
+
+<section id="play">
+  <div class="card pg">
+    <b>Simulate the TP8 API</b> — pick a request, break services on purpose, and see what the real code would answer.
+    <div style="margin:12px 0">
+      <label><input type="checkbox" id="mg" checked> MongoDB running</label>
+      <label><input type="checkbox" id="mq" checked> MQTT broker running</label>
+      <label><input type="checkbox" id="hasdata" checked> MCH-007 has telemetry</label>
+    </div>
+    <div class="row">
+      <select id="pm"><option>GET</option><option>POST</option></select>
+      <input type="text" id="pu" value="/health" style="flex:1;min-width:240px">
+    </div>
+    <div id="bodyrow" style="margin-top:10px;display:none">
+      <div class="muted">JSON body</div>
+      <input type="text" id="pb" value='{"command": "STOP", "reason": "Test maintenance"}'>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="send">Send ▶</button>
+      <span class="muted">Try:</span>
+      <button class="btn alt ex" data-m="GET" data-u="/health">health</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/telemetry/latest">latest</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/telemetry?limit=3">history</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/telemetry?limit=500">limit=500</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/events/warnings">warnings</button>
+      <button class="btn alt ex" data-m="POST" data-u="/devices/MCH-007/commands" data-b='{"command": "STOP", "reason": "Test maintenance"}'>STOP</button>
+      <button class="btn alt ex" data-m="POST" data-u="/devices/MCH-007/commands" data-b='{"command": "RESTART"}'>RESTART</button>
+      <button class="btn alt ex" data-m="POST" data-u="/devices/MCH-007/commands" data-b='{"reason": "oops"}'>no command</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="status" id="pst">—</div>
+    <div class="muted" id="pwhy"></div>
+    <pre><code id="pout">// response appears here</code></pre>
+  </div>
+</section>
+
+<div class="card dl muted">Files: <a href="v/tp8.mp4" download>video (mp4)</a> · source & Markdown notes on GitHub (README).</div>
+</main>
+<script>
+const QUIZ = {"mcq": [{"t": "TP8", "q": "What is the main goal of TP8?", "o": ["Store telemetry in MongoDB", "Expose telemetry and device control through a REST API", "Encrypt MQTT with TLS", "Train a TinyML model"], "a": 1, "e": "TP8 builds a FastAPI REST API that reads telemetry from MongoDB and sends commands via MQTT."}, {"t": "TP8", "q": "Why add a REST API when MQTT and MongoDB already work?", "o": ["MQTT is too slow", "HTTP is the universal web language: any app can use the data without knowing MQTT or MongoDB", "MongoDB can't store JSON", "To replace the MQTT broker"], "a": 1, "e": "The API becomes the single entry point for websites, mobile apps and other services."}, {"t": "TP8", "q": "Which two Python packages run the API itself?", "o": ["flask + gunicorn", "fastapi + uvicorn", "django + daphne", "paho + pymongo"], "a": 1, "e": "FastAPI is the framework, uvicorn is the server: `uvicorn api:app --reload`."}, {"t": "TP8", "q": "In `uvicorn api:app --reload`, what is `app`?", "o": ["The folder name", "The FastAPI object created inside api.py", "A uvicorn option", "The MongoDB database"], "a": 1, "e": "`api` = module api.py, `app` = the variable `app = FastAPI(...)`."}, {"t": "TP8", "q": "What does `--reload` do?", "o": ["Reloads MongoDB data", "Restarts the server automatically when the code changes", "Reconnects to MQTT every minute", "Clears the cache"], "a": 1, "e": "Useful in development only."}, {"t": "TP8", "q": "Where is the automatic interactive documentation?", "o": ["/swagger.json", "/api", "/docs", "/help"], "a": 2, "e": "http://127.0.0.1:8000/docs — Swagger UI, generated without writing any HTML."}, {"t": "TP8", "q": "Default port of uvicorn?", "o": ["1883", "8000", "8883", "27017"], "a": 1, "e": "1883 = MQTT, 8883 = MQTT+TLS, 27017 = MongoDB, 8000 = uvicorn."}, {"t": "TP8", "q": "What is the role of `mongo_repository.py`?", "o": ["Define the routes", "Be the only place that reads MongoDB (Repository pattern)", "Publish MQTT commands", "Store configuration"], "a": 1, "e": "The API never manipulates MongoDB directly; it calls TelemetryRepository."}, {"t": "TP8", "q": "Main benefit of separating the repository from api.py?", "o": ["Faster queries", "Separation of concerns: cleaner, testable, DB can change without touching routes", "MongoDB requires it", "It removes the need for indexes"], "a": 1, "e": "Classic verification question of the TP."}, {"t": "TP8", "q": "What does `serverSelectionTimeoutMS=5000` mean?", "o": ["Queries are cached 5 s", "If MongoDB can't be reached, give up after 5 seconds", "Max 5000 documents", "Reconnect every 5 s"], "a": 1, "e": "Without it, the API could hang a long time when MongoDB is down."}, {"t": "TP8", "q": "`latest()` uses `find_one(..., sort=[(\"timestamp\", DESCENDING)])`. Why DESCENDING?", "o": ["To get the oldest document", "To get the most recent document first", "To sort by device_id", "It's required by find_one"], "a": 1, "e": "Descending = newest first, so find_one returns the latest measurement."}, {"t": "TP8", "q": "`limit = max(1, min(limit, 100))` with limit = 500 gives:", "o": ["500", "1", "100", "Error"], "a": 2, "e": "min(500,100)=100, max(1,100)=100. This is clamping."}, {"t": "TP8", "q": "Same formula with limit = 0 gives:", "o": ["0", "1", "100", "None"], "a": 1, "e": "min(0,100)=0, max(1,0)=1."}, {"t": "TP8", "q": "Which extra filter does `warnings()` add?", "o": ["\"state\": \"FAULT\"", "\"state\": \"WARNING\"", "\"status.warning\": true", "temperature > 80"], "a": 1, "e": "It reuses the TP3 state field: `{\"device_id\": ..., \"state\": \"WARNING\"}`."}, {"t": "TP8", "q": "Which client_id does the API's MQTT publisher use?", "o": ["MCH-007", "MCH-007-Device", "aiot-restapi", "terminal_subscriber"], "a": 2, "e": "It must differ from the device's id, otherwise the broker disconnects one of them."}, {"t": "TP8", "q": "Why does MQTTCommandPublisher call `loop_start()`?", "o": ["To block until a message arrives", "To run the MQTT network loop in a background thread without blocking the API", "To start the broker", "To subscribe to all topics"], "a": 1, "e": "`loop_forever()` (TP7) blocks; `loop_start()` runs in the background."}, {"t": "TP8", "q": "In `_on_connect`, when is `self.connected` True?", "o": ["Always", "When rc == 0", "When rc == 1", "When flags is empty"], "a": 1, "e": "rc 0 = connection accepted."}, {"t": "TP8", "q": "What does `send_command` do if the broker is not connected?", "o": ["Returns None", "Raises RuntimeError(\"Broker MQTT non connecté.\")", "Retries forever", "Stores the command in MongoDB"], "a": 1, "e": "The route catches it and answers 503."}, {"t": "TP8", "q": "Which format looks like a correlation_id made by TP8?", "o": ["REQ-1A2B3C4D", "CMD-3F9A0B12C4", "MCH-007", "550e8400-e29b"], "a": 1, "e": "`f\"CMD-{uuid.uuid4().hex[:10].upper()}\"` → CMD + 10 uppercase hex chars. REQ-… was TP5's keyboard publisher."}, {"t": "TP8", "q": "How is the command topic built for a given device?", "o": ["Hard-coded for MCH-007", "`command_topic_template.format(device_id=device_id)`", "Read from MongoDB", "Using the # wildcard"], "a": 1, "e": "The template contains `{device_id}`, so the same API can command any machine."}, {"t": "TP8", "q": "Which QoS does TP8 use for commands (MQTT_CONFIG)?", "o": ["0", "1", "2", "It depends on the command"], "a": 0, "e": "`\"qos\": 0` → at most once."}, {"t": "TP8", "q": "In the `lifespan` function, the code BEFORE `yield` runs…", "o": ["On every request", "Once, at startup", "Once, at shutdown", "Never"], "a": 1, "e": "Before yield = startup (create repository, ping, create publisher). After yield = shutdown (close)."}, {"t": "TP8", "q": "Why does the API need `serialize(doc)`?", "o": ["To compress the data", "Because MongoDB's `_id` is an ObjectId, which JSON can't encode → convert to str", "To remove the timestamp", "To encrypt the document"], "a": 1, "e": "`doc[\"_id\"] = str(doc[\"_id\"])`; returns None if doc is empty."}, {"t": "TP8", "q": "GET /devices/MCH-042/telemetry/latest and there is no data for MCH-042. Response?", "o": ["200 with null", "400", "404", "503"], "a": 2, "e": "`raise HTTPException(404, \"Aucune télémétrie pour MCH-042\")`."}, {"t": "TP8", "q": "GET /devices/MCH-007/telemetry?limit=500. Response?", "o": ["200 with 100 records", "200 with 500 records", "422 (validation error)", "400"], "a": 2, "e": "`Query(20, ge=1, le=100)` rejects 500 before the code runs: FastAPI answers 422. (The repository clamp is an extra safety.)"}, {"t": "TP8", "q": "In `/devices/{device_id}/telemetry?limit=10`, `limit` is a…", "o": ["Path parameter", "Query parameter", "Request body", "Header"], "a": 1, "e": "After `?` = query parameter. `{device_id}` = path parameter."}, {"t": "TP8", "q": "Default value of `limit` if not given?", "o": ["10", "20", "50", "100"], "a": 1, "e": "`Query(20, ge=1, le=100)`."}, {"t": "TP8", "q": "The broker is stopped but MongoDB works. GET /health returns:", "o": ["status \"healthy\"", "status \"degraded\", mongodb \"healthy\", mqtt \"unavailable\"", "HTTP 503", "status \"down\""], "a": 1, "e": "\"healthy\" only if both are healthy, otherwise \"degraded\". Verification question of the TP!"}, {"t": "TP8", "q": "POST /devices/MCH-007/commands with body {\"command\": \"RESTART\"}. Response?", "o": ["200 accepted", "400 Bad Request", "404", "422"], "a": 1, "e": "Only START, STOP, STATUS are allowed → HTTPException(400)."}, {"t": "TP8", "q": "POST with body {\"reason\": \"test\"} (no command field). Response?", "o": ["400", "422", "200", "500"], "a": 1, "e": "`command: str = Field(...)` is required; Pydantic validation fails → 422 automatically."}, {"t": "TP8", "q": "POST {\"command\": \" stop \"} — is it accepted?", "o": ["No, lowercase is refused", "Yes: `.upper().strip()` turns it into \"STOP\"", "No, spaces cause 422", "Only with reason"], "a": 1, "e": "The route cleans the input before checking it."}, {"t": "TP8", "q": "The POST route answers {\"status\": \"accepted\", ...}. What does it guarantee?", "o": ["The machine has stopped", "The command was published on MQTT — NOT that the device executed it", "The ACK was received", "The command was saved in MongoDB"], "a": 1, "e": "The real confirmation is the ACK on the …/ack topic (TP5)."}, {"t": "TP8", "q": "Which exception becomes HTTP 503 in the POST route?", "o": ["Any exception raised by send_command (ex. broker not connected)", "A wrong command name", "A missing body", "No data in MongoDB"], "a": 0, "e": "`except Exception as exc: raise HTTPException(503, str(exc))`."}, {"t": "TP8", "q": "What is `CommandRequest`?", "o": ["A MongoDB collection", "A Pydantic BaseModel describing the JSON body (command required, reason optional)", "An MQTT topic", "A FastAPI middleware"], "a": 1, "e": "Pydantic validates the body automatically."}, {"t": "TP8", "q": "Why is the command sent with POST and not GET?", "o": ["GET can't carry JSON at all", "It has a side effect (changes the device); GET must be safe, and can be called automatically by caches/prefetch", "POST is faster", "FastAPI forbids GET"], "a": 1, "e": "GET = read without side effect. POST = action that changes something."}, {"t": "TP8", "q": "History route response shape:", "o": ["A plain list", "{\"device_id\", \"count\", \"records\": [...]}", "{\"data\": ...}", "A single document"], "a": 1, "e": "`count = len(docs)`, records are serialized."}, {"t": "TP8", "q": "Which 3 programs must run to test TP8?", "o": ["Broker only", "TP7 ingestion (mqtt_to_mongodb.py) + TP5 device (device_two_way.py) + uvicorn api:app", "TP9 + TP10 + API", "MongoDB Compass only"], "a": 1, "e": "Plus the Mosquitto broker and MongoDB running in the background."}, {"t": "TP8", "q": "TP5's device reads `request_id`, TP8 sends `correlation_id`. Consequence?", "o": ["The device rejects the command", "The device executes it but generates a new random request_id: the ACK can't be matched to the API call", "The broker blocks it", "Nothing changes"], "a": 1, "e": "`data.get(\"request_id\", str(uuid.uuid4()))` → fallback id. Fix: same field name on both sides."}, {"t": "TP8", "q": "Which is NOT in TP8's \"towards production\" list?", "o": ["Rate limiting", "Audit logging", "Secrets management", "Kinesis streaming"], "a": 3, "e": "The list: authentication, authorization, TLS, rate limiting, secrets, audit logging."}, {"t": "TP7", "q": "Name of MongoDB database and collection used in TP7/TP8?", "o": ["iot / data", "aiot_platform / telemetry", "factory / machines", "mch007 / readings"], "a": 1, "e": "Also `daily_summary` collection for the TP7 aggregates."}, {"t": "TP7", "q": "Why index the `timestamp` field?", "o": ["It's the _id", "Queries sort and filter by time (latest, history, last 24h) → much faster", "MongoDB requires it", "To save disk space"], "a": 1, "e": "`collection.create_index(\"timestamp\")`."}, {"t": "TP7", "q": "In an aggregation pipeline, `$group` is like…", "o": ["SQL WHERE", "SQL GROUP BY", "SQL JOIN", "SQL ORDER BY"], "a": 1, "e": "`$match` filters (like WHERE), `$group` computes min/max/avg per device."}, {"t": "TP7", "q": "The ingestion service mqtt_to_mongodb.py…", "o": ["Publishes telemetry", "Subscribes to the telemetry topic and inserts each message into MongoDB", "Serves HTTP", "Encrypts data"], "a": 1, "e": "It decouples the device from the database."}, {"t": "TP5", "q": "Which commands does the TP5 device support?", "o": ["ON, OFF", "START, STOP, STATUS", "START, STOP, RESET", "GET, SET"], "a": 1, "e": "RESET is only the optional challenge."}, {"t": "TP5", "q": "In TP5, what does the STATUS command do?", "o": ["Stops the machine", "Doesn't change the state; just triggers an ACK", "Resets the machine", "Changes the sampling interval"], "a": 1, "e": "START → RUNNING, STOP → STOPPED, STATUS → ACK only."}, {"t": "TP5", "q": "On which topic does the device answer a command?", "o": ["…/telemetry", "…/command", "…/ack", "…/event"], "a": 2, "e": "ACK with status SUCCESS or REJECTED."}, {"t": "TP4", "q": "QoS 1 means…", "o": ["At most once", "At least once (duplicates possible)", "Exactly once", "No delivery"], "a": 1, "e": "QoS 0 at most once · QoS 1 at least once · QoS 2 exactly once."}, {"t": "TP4", "q": "Two MQTT clients connect with the same client_id. What happens?", "o": ["Both work normally", "The broker disconnects the older one: they keep kicking each other off", "Messages are duplicated", "The broker crashes"], "a": 1, "e": "Why the API uses \"aiot-restapi\"."}, {"t": "TP3", "q": "Why are FAULT conditions tested before WARNING in evaluate_state?", "o": ["Alphabetical order", "So a critical case is never hidden by a less serious one", "It's faster", "WARNING doesn't exist"], "a": 1, "e": "Hierarchy of rules."}, {"t": "TP6", "q": "Authentication vs authorization?", "o": ["Same thing", "Authentication = who are you; authorization = what you're allowed to do", "Authentication = encryption", "Authorization = TLS"], "a": 1, "e": "In MQTT: password_file (authN), aclfile (authZ), TLS on 8883 (encryption)."}, {"t": "TP1", "q": "MQTT wildcard `+` matches…", "o": ["All sub-levels", "Exactly one level", "Only numbers", "Nothing"], "a": 1, "e": "`#` = all levels below, only at the end of the topic."}], "open": [{"q": "Draw/describe the TP8 architecture and the role of each component.", "a": "Client (browser, mobile app, Swagger) → HTTP → FastAPI API. The API READS telemetry from MongoDB (filled by TP7's ingestion service that listens to MQTT) through TelemetryRepository, and SENDS commands to the device by publishing on the MQTT command topic via MQTTCommandPublisher. The device (TP5) executes and answers on the ack topic."}, {"q": "Why separate mongo_repository.py from api.py instead of writing MongoDB queries in the routes?", "a": "Separation of concerns (Repository pattern): routes handle HTTP, the repository handles data access. Code is cleaner and reusable, easy to test (we can fake the repository), and we can change the database or the queries without touching the routes."}, {"q": "Why is the command sent with POST rather than GET?", "a": "Because it has a side effect: it changes the state of the device. GET must be safe/read-only; browsers, caches, crawlers or link previews can call GET automatically or repeat it, which could stop the machine by accident."}, {"q": "What does GET /health return if the MQTT broker is stopped but MongoDB works? Explain.", "a": "{\"status\": \"degraded\", \"services\": {\"mongodb\": \"healthy\", \"mqtt\": \"unavailable\"}}. Mongo ping succeeds → healthy; publisher.connected is False → unavailable; the global status is \"healthy\" only if both are healthy, otherwise \"degraded\"."}, {"q": "Explain the lifespan function. Why not connect to MongoDB inside each route?", "a": "lifespan is an async context manager: code before yield runs once at startup (create TelemetryRepository, ping, create MQTTCommandPublisher); code after yield runs once at shutdown (close both). Connecting on every request would be slow and waste connections; here they are created once and reused."}, {"q": "Why is serialize() needed? What does it do?", "a": "MongoDB adds an _id of type ObjectId, which is not JSON serializable. serialize() returns None for an empty doc; otherwise copies it to a dict and converts _id to a string with str()."}, {"q": "Explain `limit: int = Query(20, ge=1, le=100)` and `limit = max(1, min(limit, 100))`. Aren't they redundant?", "a": "Query(...) declares a query parameter with default 20, ≥ 1 and ≤ 100; FastAPI validates it automatically and returns 422 otherwise. The repository clamp forces the value between 1 and 100. It's defense in depth: the repository stays safe even if called from another place than the API."}, {"q": "List the HTTP status codes the API can return and when.", "a": "200 OK (normal). 400 unknown command. 404 no telemetry for the device (latest). 422 validation error from FastAPI/Pydantic (bad limit, missing command). 503 the MQTT publish failed / broker not connected."}, {"q": "The API answers {\"status\": \"accepted\"}. Is the machine stopped? How can we know for sure?", "a": "No. accepted only means the command was published on MQTT. The device may be offline (QoS 0, message may be lost). The confirmation is the ACK published by the device on …/ack (SUCCESS/REJECTED) with the matching id. An improvement: the API subscribes to the ack topic, or stores ACKs in MongoDB and exposes them."}, {"q": "Why does MQTTCommandPublisher use client_id \"aiot-restapi\" and loop_start()?", "a": "A unique client_id is mandatory: if it were MCH-007 the broker would disconnect the device (same id). loop_start() runs the Paho network loop in a background thread so the API can keep handling HTTP requests (loop_forever would block)."}, {"q": "How does the API send a command to a machine other than MCH-007?", "a": "The topic is a template: factory/production-line-2/machine/{device_id}/command. send_command fills it with .format(device_id=device_id) using the path parameter of the URL, e.g. POST /devices/MCH-042/commands."}, {"q": "Find the inconsistency between TP5's device and TP8's API in the command payload, and propose a fix.", "a": "TP5's on_message reads data.get(\"request_id\", uuid4()) but TP8 sends \"correlation_id\". The device creates a random request_id, so the ACK cannot be matched with the API call. Fix: send \"request_id\" from the API (or both fields), or make the device read correlation_id too."}, {"q": "Write the route that returns the last 5 WARNING events of MCH-007 and give the URL.", "a": "GET /devices/MCH-007/events/warnings?limit=5 → warning_events(device_id, limit) → repository.warnings(device_id, 5) → find({device_id, state: \"WARNING\"}).sort(timestamp, DESCENDING).limit(5); response {device_id, count, records}."}, {"q": "What would you add to make this API production-ready?", "a": "Authentication (API keys/JWT), authorization (who can send commands), TLS/HTTPS, rate limiting, secrets management (no passwords in config.py), audit logging of every command; also MQTT security from TP6 (TLS 8883, password, ACL) and QoS 1 for commands."}, {"q": "Give the curl command to stop MCH-007 with reason \"maintenance\".", "a": "curl -X POST http://127.0.0.1:8000/devices/MCH-007/commands -H \"Content-Type: application/json\" -d '{\"command\": \"STOP\", \"reason\": \"maintenance\"}'"}, {"q": "Add a route GET /devices/{device_id}/telemetry/count returning the number of documents. Which files do you modify?", "a": "mongo_repository.py: def count(self, device_id): return self.collection.count_documents({\"device_id\": device_id}). api.py: @app.get(\"/devices/{device_id}/telemetry/count\") def count(device_id: str): return {\"device_id\": device_id, \"count\": repository.count(device_id)}. The route never touches MongoDB directly."}]};
+// ---------- tabs ----------
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));
+  window.scrollTo(0,0); try{history.replaceState(null,"","#"+b.dataset.s)}catch(e){}
+});
+const h=location.hash.slice(1); if(h){const b=document.querySelector(`nav button[data-s="${h}"]`); if(b) b.click();}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/`([^`]+)`/g,"<code>$1</code>");
+// ---------- quiz ----------
+const GOOD=["W answer 🔥","you ate that 💅","big brain fr 🧠","no cap, correct ✅","professor is shaking rn 😤","that's the one 🎯"];
+const BAD=["nah you're cooked 💀🙏","bro what 😭🥀","tf was that 💀","not the vibe 🥀 read the explanation","the exam is gonna humble you 😭","L. but we learn 🙏"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let qs=[],qi=0,score=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){
+  const f=document.getElementById("qf").value;
+  qs=shuffle(QUIZ.mcq.filter(m=>f==="all"||(f==="TP8"?m.t==="TP8":m.t!=="TP8")));
+  qi=0;score=0;showQ();
+}
+function showQ(){
+  const box=document.getElementById("qbox");
+  document.getElementById("qcount").textContent=`${qs.length} questions`;
+  if(qi>=qs.length){
+    const p=Math.round(100*score/qs.length);
+    const v=p>=90?"you're ready, go eat that exam 😤🔥":p>=70?"decent, but lock in a bit more 🙏":p>=50?"mid. rewatch the video bro 🥀":"you're cooked 💀 read the résumé and come back";
+    box.innerHTML=`<div class="card"><div class="score">${score} / ${qs.length} · ${p}%</div><p>${v}</p><button class="btn" onclick="startQuiz()">Again (new order)</button></div>`;return;
+  }
+  const m=qs[qi]; const order=shuffle(m.o.map((t,k)=>({t,k})));
+  box.innerHTML=`<div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+  <div class="card"><div class="muted">Question ${qi+1} / ${qs.length} · score ${score}</div>
+  <p><span class="qtag">${m.t}</span><b>${esc(m.q)}</b></p>
+  ${order.map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join("")}
+  <div class="fb" id="fb"></div>
+  <div style="margin-top:12px;display:none" id="nx"><button class="btn" id="nextb">Next ▶</button></div></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.k===m.a; if(ok)score++;
+    box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===m.a)x.classList.add("ok")});
+    if(!ok)b.classList.add("bad");
+    const fb=document.getElementById("fb");fb.style.display="block";
+    fb.style.background=ok?"#14361f":"#3a1717";
+    fb.innerHTML=`<b>${ok?pick(GOOD):pick(BAD)}</b><br>${esc(m.e)}`;
+    document.getElementById("nx").style.display="block";
+    document.getElementById("nextb").onclick=()=>{qi++;showQ()};
+  });
+}
+document.getElementById("qstart").onclick=startQuiz; startQuiz();
+// ---------- open questions ----------
+document.getElementById("obox").innerHTML=QUIZ.open.map((o,i)=>`<div class="card oq"><b>${i+1}. ${esc(o.q)}</b><div class="muted" style="font-size:13px">click to reveal</div><div class="ans">${esc(o.a)}</div></div>`).join("");
+document.querySelectorAll(".oq").forEach(c=>c.onclick=()=>c.classList.toggle("open"));
+// ---------- playground ----------
+const pm=document.getElementById("pm"),pu=document.getElementById("pu"),pb=document.getElementById("pb");
+pm.onchange=()=>document.getElementById("bodyrow").style.display=pm.value==="POST"?"block":"none";
+document.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{pm.value=b.dataset.m;pu.value=b.dataset.u;if(b.dataset.b)pb.value=b.dataset.b;pm.onchange();send()});
+const hex=n=>Array.from({length:n},()=>"0123456789ABCDEF"[Math.floor(Math.random()*16)]).join("");
+function doc(i,state){const t=new Date(Date.now()-i*2000).toISOString().slice(0,19);
+  return {_id:hex(24).toLowerCase(),device_id:"MCH-007",timestamp:t,state:state||"RUNNING",readings:{temperature:+(72+Math.random()*6).toFixed(2),vibration:+(2+Math.random()).toFixed(2),pressure:+(6+Math.random()*.4).toFixed(2),energy:+(1.4+Math.random()*.3).toFixed(2)}}}
+function send(){
+  const mongo=document.getElementById("mg").checked,mqtt=document.getElementById("mq").checked,data=document.getElementById("hasdata").checked;
+  let url=pu.value.trim(),m=pm.value,code=200,body,why="";
+  const [path,qs]=url.split("?"); const params=new URLSearchParams(qs||"");
+  const pathParts=path.split("/").filter(Boolean);
+  const dev=pathParts[1]; const has=data&&dev==="MCH-007";
+  const lim=()=>{const v=params.has("limit")?Number(params.get("limit")):20;
+    if(!Number.isInteger(v)||v<1||v>100){code=422;why="Query(20, ge=1, le=100) failed → FastAPI validation error, the route code never runs.";
+      return {detail:[{type:v<1?"greater_than_equal":"less_than_equal",loc:["query","limit"],msg:v<1?"Input should be greater than or equal to 1":"Input should be less than or equal to 100",input:params.get("limit")}]}} return v};
+  const mongoDown=()=>{code=500;why="MongoDB is down: the repository query raises an error (after serverSelectionTimeoutMS=5000). The TP code doesn't catch it → 500 Internal Server Error. (In reality the API wouldn't even START, because lifespan calls repository.ping().)";return {detail:"Internal Server Error"}};
+  if(m==="GET"&&path==="/health"){
+    const mo=mongo?"healthy":"unavailable",mq=mqtt?"healthy":"unavailable";
+    body={status:mo==="healthy"&&mq==="healthy"?"healthy":"degraded",services:{mongodb:mo,mqtt:mq}};
+    why=body.status==="healthy"?"Both services OK → healthy.":"At least one service is down → \"degraded\" (still HTTP 200!).";
+  } else if(m==="GET"&&pathParts[0]==="devices"&&pathParts[2]==="telemetry"&&pathParts[3]==="latest"&&pathParts.length===4){
+    if(!mongo) body=mongoDown();
+    else if(!has){code=404;body={detail:`Aucune télémétrie pour ${dev}`};why="find_one returned None → HTTPException(404).";}
+    else {body=doc(0);why="find_one sorted by timestamp DESCENDING → newest document; _id converted to string by serialize().";}
+  } else if(m==="GET"&&pathParts[0]==="devices"&&pathParts[2]==="telemetry"&&pathParts.length===3){
+    const v=lim(); if(code===422) body=v; else if(!mongo) body=mongoDown();
+    else {const recs=has?Array.from({length:Math.min(v,5)},(_,i)=>doc(i)):[];body={device_id:dev,count:recs.length,records:recs};
+      why=`limit=${v}. History newest first. (Showing ${recs.length} fake records to keep it short.)`+(has?"":" No data → count 0, still 200 (not 404!).");}
+  } else if(m==="GET"&&pathParts[0]==="devices"&&pathParts[2]==="events"&&pathParts[3]==="warnings"){
+    const v=lim(); if(code===422) body=v; else if(!mongo) body=mongoDown();
+    else {const recs=has?[doc(3,"WARNING"),doc(9,"WARNING")]:[];recs.forEach(r=>r.readings.temperature=81.3);body={device_id:dev,count:recs.length,records:recs};why="Only documents with state == \"WARNING\" (TP3 state field).";}
+  } else if(m==="POST"&&pathParts[0]==="devices"&&pathParts[2]==="commands"&&pathParts.length===3){
+    let b; try{b=JSON.parse(pb.value)}catch(e){code=422;body={detail:"JSON decode error"};why="Body is not valid JSON → 422.";}
+    if(code===200){
+      if(typeof b.command!=="string"){code=422;body={detail:[{type:"missing",loc:["body","command"],msg:"Field required"}]};why="Pydantic: command = Field(...) is required → 422 automatically.";}
+      else{const c=b.command.toUpperCase().trim();
+        if(!["START","STOP","STATUS"].includes(c)){code=400;body={detail:"Commande non supportée. Utilisez START, STOP ou STATUS."};why="Validated BEFORE acting → HTTPException(400).";}
+        else if(!mqtt){code=503;body={detail:"Broker MQTT non connecté."};why="send_command raised RuntimeError → caught → HTTPException(503).";}
+        else{const id="CMD-"+hex(10);body={status:"accepted",message:"Commande publiée sur MQTT.",topic:`factory/production-line-2/machine/${dev}/command`,correlation_id:id,command:c};
+          why="Published with QoS 0 on the command topic. ⚠️ accepted ≠ executed: the real confirmation is the device's ACK on …/ack (TP5).";}}
+    }
+  } else if(m==="GET"&&pathParts[2]==="commands"){code=405;body={detail:"Method Not Allowed"};why="The commands route only accepts POST. A GET that changes the machine? bro no 💀";}
+  else {code=404;body={detail:"Not Found"};why="No route matches this URL (check the spelling, e.g. /devices/MCH-007/telemetry/latest).";}
+  const col=code<300?"var(--g)":code<500?"var(--y)":"var(--r)";
+  const names={200:"OK",400:"Bad Request",404:"Not Found",405:"Method Not Allowed",422:"Unprocessable Entity",500:"Internal Server Error",503:"Service Unavailable"};
+  const st=document.getElementById("pst");st.textContent=`HTTP ${code} ${names[code]}`;st.style.color=col;
+  document.getElementById("pwhy").textContent=why;
+  document.getElementById("pout").textContent=JSON.stringify(body,null,2);
+}
+document.getElementById("send").onclick=send;
+</script>
+</body>
+</html>

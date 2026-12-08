@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP8 Study Kit — REST API with FastAPI</title>
+<style>
+:root{--bg:#0f172a;--p:#1e293b;--p2:#334155;--t:#e2e8f0;--m:#94a3b8;--c:#22d3ee;--o:#fb923c;--g:#4ade80;--r:#f87171;--y:#facc15;--pu:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px 20px 10px;max-width:1000px;margin:auto}
+h1{margin:0;font-size:30px}h1 span{color:var(--c)}
+.tag{color:var(--y);font-style:italic;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,23,42,.95);border-bottom:1px solid var(--p2)}
+nav .in{max-width:1000px;margin:auto;display:flex;gap:6px;padding:10px 20px;overflow-x:auto}
+nav button{background:var(--p);color:var(--t);border:1px solid var(--p2);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap;font-size:15px}
+nav button.on{background:var(--c);color:#0f172a;border-color:var(--c);font-weight:700}
+main{max-width:1000px;margin:auto;padding:20px}
+section{display:none}section.on{display:block}
+video{width:100%;border-radius:12px;background:#000;border:1px solid var(--p2)}
+.card{background:var(--p);border:1px solid var(--p2);border-radius:12px;padding:18px;margin:14px 0}
+.notes h1{font-size:26px}.notes h2{color:var(--c);border-bottom:1px solid var(--p2);padding-bottom:4px;margin-top:34px}.notes h3{color:var(--o)}
+.notes table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;display:block;overflow-x:auto}
+.notes th,.notes td{border:1px solid var(--p2);padding:6px 10px;text-align:left}.notes th{background:var(--p)}
+code{background:#0b1222;border:1px solid var(--p2);border-radius:5px;padding:1px 5px;font-size:.92em;color:#fde68a}
+pre{background:#0b1222;border:1px solid var(--p2);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;padding:0;color:var(--t)}
+blockquote{border-left:4px solid var(--y);margin:12px 0;padding:6px 14px;background:#1a1f2e;color:#fef3c7}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--o);color:#111;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.alt{background:var(--p2);color:var(--t)}
+select{background:var(--p);color:var(--t);border:1px solid var(--p2);border-radius:8px;padding:8px}
+.opt{display:block;width:100%;text-align:left;background:#0b1222;color:var(--t);border:1px solid var(--p2);border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.ok{border-color:var(--g);background:#14361f}.opt.bad{border-color:var(--r);background:#3a1717}
+.qtag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--p2);color:var(--c);margin-right:6px}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.bar{height:8px;background:var(--p2);border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--o);width:0}
+.score{font-size:42px;font-weight:800;color:var(--y)}
+.oq{cursor:pointer}.oq .ans{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--p2);color:#d1fae5}
+.oq.open .ans{display:block}
+.pg label{margin-right:16px;cursor:pointer}
+.status{font-weight:800;font-size:22px}
+.muted{color:var(--m)}
+input[type=text]{background:#0b1222;color:var(--t);border:1px solid var(--p2);border-radius:8px;padding:8px;font-family:ui-monospace,monospace;width:100%}
+.dl a{color:var(--c)}
+</style>
+</head>
+<body>
+<header>
+  <h1>TP8 · <span>REST API with FastAPI</span></h1>
+  <div class="muted">IoT Appli et Plates-formes · ISIMa · exam study kit</div>
+  <div class="tag">lock in bro, this TP is the one on the exam 🙏🥀</div>
+</header>
+<nav><div class="in">
+  <button data-s="video" class="on">🎬 Video</button>
+  <button data-s="notes">📘 Résumé</button>
+  <button data-s="quiz">✅ MCQ quiz</button>
+  <button data-s="open">🧠 Open questions</button>
+  <button data-s="play">🕹️ API playground</button>
+</div></nav>
+<main>
+
+<section id="video" class="on">
+  <video controls preload="metadata" src="v/tp8.mp4"></video>
+  <div class="card">
+    <b>How to study (no cap):</b>
+    <ol>
+      <li>Watch the video once (≈__DUR__). It starts with a refresher of TP3, TP4/5 and TP7 — the parts TP8 depends on.</li>
+      <li>Read the <b>Résumé</b> tab, especially section 0 and the memory list at the end.</li>
+      <li>Do the <b>MCQ quiz</b> until you get 90%+. Then the <b>Open questions</b>.</li>
+      <li>Play with the <b>API playground</b> to really get the status codes.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="notes"><div class="notes">__NOTES__</div></section>
+
+<section id="quiz">
+  <div class="card row">
+    <label>Topic:
+      <select id="qf"><option value="all">Everything</option><option value="TP8">TP8 only</option><option value="old">Previous TPs only</option></select>
+    </label>
+    <button class="btn" id="qstart">Start / restart (shuffled)</button>
+    <span class="muted" id="qcount"></span>
+  </div>
+  <div id="qbox"></div>
+</section>
+
+<section id="open">
+  <div class="card muted">Answer in your head (or on paper) first, then click the card to see the model answer. Peeking first = instant cooked 💀</div>
+  <div id="obox"></div>
+</section>
+
+<section id="play">
+  <div class="card pg">
+    <b>Simulate the TP8 API</b> — pick a request, break services on purpose, and see what the real code would answer.
+    <div style="margin:12px 0">
+      <label><input type="checkbox" id="mg" checked> MongoDB running</label>
+      <label><input type="checkbox" id="mq" checked> MQTT broker running</label>
+      <label><input type="checkbox" id="hasdata" checked> MCH-007 has telemetry</label>
+    </div>
+    <div class="row">
+      <select id="pm"><option>GET</option><option>POST</option></select>
+      <input type="text" id="pu" value="/health" style="flex:1;min-width:240px">
+    </div>
+    <div id="bodyrow" style="margin-top:10px;display:none">
+      <div class="muted">JSON body</div>
+      <input type="text" id="pb" value='{"command": "STOP", "reason": "Test maintenance"}'>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="send">Send ▶</button>
+      <span class="muted">Try:</span>
+      <button class="btn alt ex" data-m="GET" data-u="/health">health</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/telemetry/latest">latest</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/telemetry?limit=3">history</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/telemetry?limit=500">limit=500</button>
+      <button class="btn alt ex" data-m="GET" data-u="/devices/MCH-007/events/warnings">warnings</button>
+      <button class="btn alt ex" data-m="POST" data-u="/devices/MCH-007/commands" data-b='{"command": "STOP", "reason": "Test maintenance"}'>STOP</button>
+      <button class="btn alt ex" data-m="POST" data-u="/devices/MCH-007/commands" data-b='{"command": "RESTART"}'>RESTART</button>
+      <button class="btn alt ex" data-m="POST" data-u="/devices/MCH-007/commands" data-b='{"reason": "oops"}'>no command</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="status" id="pst">—</div>
+    <div class="muted" id="pwhy"></div>
+    <pre><code id="pout">// response appears here</code></pre>
+  </div>
+</section>
+
+<div class="card dl muted">Files: <a href="v/tp8.mp4" download>video (mp4)</a> · source & Markdown notes on GitHub (README).</div>
+</main>
+<script>
+const QUIZ = __QUIZ__;
+// ---------- tabs ----------
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));
+  window.scrollTo(0,0); try{history.replaceState(null,"","#"+b.dataset.s)}catch(e){}
+});
+const h=location.hash.slice(1); if(h){const b=document.querySelector(`nav button[data-s="${h}"]`); if(b) b.click();}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/`([^`]+)`/g,"<code>$1</code>");
+// ---------- quiz ----------
+const GOOD=["W answer 🔥","you ate that 💅","big brain fr 🧠","no cap, correct ✅","professor is shaking rn 😤","that's the one 🎯"];
+const BAD=["nah you're cooked 💀🙏","bro what 😭🥀","tf was that 💀","not the vibe 🥀 read the explanation","the exam is gonna humble you 😭","L. but we learn 🙏"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let qs=[],qi=0,score=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){
+  const f=document.getElementById("qf").value;
+  qs=shuffle(QUIZ.mcq.filter(m=>f==="all"||(f==="TP8"?m.t==="TP8":m.t!=="TP8")));
+  qi=0;score=0;showQ();
+}
+function showQ(){
+  const box=document.getElementById("qbox");
+  document.getElementById("qcount").textContent=`${qs.length} questions`;
+  if(qi>=qs.length){
+    const p=Math.round(100*score/qs.length);
+    const v=p>=90?"you're ready, go eat that exam 😤🔥":p>=70?"decent, but lock in a bit more 🙏":p>=50?"mid. rewatch the video bro 🥀":"you're cooked 💀 read the résumé and come back";
+    box.innerHTML=`<div class="card"><div class="score">${score} / ${qs.length} · ${p}%</div><p>${v}</p><button class="btn" onclick="startQuiz()">Again (new order)</button></div>`;return;
+  }
+  const m=qs[qi]; const order=shuffle(m.o.map((t,k)=>({t,k})));
+  box.innerHTML=`<div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+  <div class="card"><div class="muted">Question ${qi+1} / ${qs.length} · score ${score}</div>
+  <p><span class="qtag">${m.t}</span><b>${esc(m.q)}</b></p>
+  ${order.map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join("")}
+  <div class="fb" id="fb"></div>
+  <div style="margin-top:12px;display:none" id="nx"><button class="btn" id="nextb">Next ▶</button></div></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.k===m.a; if(ok)score++;
+    box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===m.a)x.classList.add("ok")});
+    if(!ok)b.classList.add("bad");
+    const fb=document.getElementById("fb");fb.style.display="block";
+    fb.style.background=ok?"#14361f":"#3a1717";
+    fb.innerHTML=`<b>${ok?pick(GOOD):pick(BAD)}</b><br>${esc(m.e)}`;
+    document.getElementById("nx").style.display="block";
+    document.getElementById("nextb").onclick=()=>{qi++;showQ()};
+  });
+}
+document.getElementById("qstart").onclick=startQuiz; startQuiz();
+// ---------- open questions ----------
+document.getElementById("obox").innerHTML=QUIZ.open.map((o,i)=>`<div class="card oq"><b>${i+1}. ${esc(o.q)}</b><div class="muted" style="font-size:13px">click to reveal</div><div class="ans">${esc(o.a)}</div></div>`).join("");
+document.querySelectorAll(".oq").forEach(c=>c.onclick=()=>c.classList.toggle("open"));
+// ---------- playground ----------
+const pm=document.getElementById("pm"),pu=document.getElementById("pu"),pb=document.getElementById("pb");
+pm.onchange=()=>document.getElementById("bodyrow").style.display=pm.value==="POST"?"block":"none";
+document.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{pm.value=b.dataset.m;pu.value=b.dataset.u;if(b.dataset.b)pb.value=b.dataset.b;pm.onchange();send()});
+const hex=n=>Array.from({length:n},()=>"0123456789ABCDEF"[Math.floor(Math.random()*16)]).join("");
+function doc(i,state){const t=new Date(Date.now()-i*2000).toISOString().slice(0,19);
+  return {_id:hex(24).toLowerCase(),device_id:"MCH-007",timestamp:t,state:state||"RUNNING",readings:{temperature:+(72+Math.random()*6).toFixed(2),vibration:+(2+Math.random()).toFixed(2),pressure:+(6+Math.random()*.4).toFixed(2),energy:+(1.4+Math.random()*.3).toFixed(2)}}}
+function send(){
+  const mongo=document.getElementById("mg").checked,mqtt=document.getElementById("mq").checked,data=document.getElementById("hasdata").checked;
+  let url=pu.value.trim(),m=pm.value,code=200,body,why="";
+  const [path,qs]=url.split("?"); const params=new URLSearchParams(qs||"");
+  const pathParts=path.split("/").filter(Boolean);
+  const dev=pathParts[1]; const has=data&&dev==="MCH-007";
+  const lim=()=>{const v=params.has("limit")?Number(params.get("limit")):20;
+    if(!Number.isInteger(v)||v<1||v>100){code=422;why="Query(20, ge=1, le=100) failed → FastAPI validation error, the route code never runs.";
+      return {detail:[{type:v<1?"greater_than_equal":"less_than_equal",loc:["query","limit"],msg:v<1?"Input should be greater than or equal to 1":"Input should be less than or equal to 100",input:params.get("limit")}]}} return v};
+  const mongoDown=()=>{code=500;why="MongoDB is down: the repository query raises an error (after serverSelectionTimeoutMS=5000). The TP code doesn't catch it → 500 Internal Server Error. (In reality the API wouldn't even START, because lifespan calls repository.ping().)";return {detail:"Internal Server Error"}};
+  if(m==="GET"&&path==="/health"){
+    const mo=mongo?"healthy":"unavailable",mq=mqtt?"healthy":"unavailable";
+    body={status:mo==="healthy"&&mq==="healthy"?"healthy":"degraded",services:{mongodb:mo,mqtt:mq}};
+    why=body.status==="healthy"?"Both services OK → healthy.":"At least one service is down → \"degraded\" (still HTTP 200!).";
+  } else if(m==="GET"&&pathParts[0]==="devices"&&pathParts[2]==="telemetry"&&pathParts[3]==="latest"&&pathParts.length===4){
+    if(!mongo) body=mongoDown();
+    else if(!has){code=404;body={detail:`Aucune télémétrie pour ${dev}`};why="find_one returned None → HTTPException(404).";}
+    else {body=doc(0);why="find_one sorted by timestamp DESCENDING → newest document; _id converted to string by serialize().";}
+  } else if(m==="GET"&&pathParts[0]==="devices"&&pathParts[2]==="telemetry"&&pathParts.length===3){
+    const v=lim(); if(code===422) body=v; else if(!mongo) body=mongoDown();
+    else {const recs=has?Array.from({length:Math.min(v,5)},(_,i)=>doc(i)):[];body={device_id:dev,count:recs.length,records:recs};
+      why=`limit=${v}. History newest first. (Showing ${recs.length} fake records to keep it short.)`+(has?"":" No data → count 0, still 200 (not 404!).");}
+  } else if(m==="GET"&&pathParts[0]==="devices"&&pathParts[2]==="events"&&pathParts[3]==="warnings"){
+    const v=lim(); if(code===422) body=v; else if(!mongo) body=mongoDown();
+    else {const recs=has?[doc(3,"WARNING"),doc(9,"WARNING")]:[];recs.forEach(r=>r.readings.temperature=81.3);body={device_id:dev,count:recs.length,records:recs};why="Only documents with state == \"WARNING\" (TP3 state field).";}
+  } else if(m==="POST"&&pathParts[0]==="devices"&&pathParts[2]==="commands"&&pathParts.length===3){
+    let b; try{b=JSON.parse(pb.value)}catch(e){code=422;body={detail:"JSON decode error"};why="Body is not valid JSON → 422.";}
+    if(code===200){
+      if(typeof b.command!=="string"){code=422;body={detail:[{type:"missing",loc:["body","command"],msg:"Field required"}]};why="Pydantic: command = Field(...) is required → 422 automatically.";}
+      else{const c=b.command.toUpperCase().trim();
+        if(!["START","STOP","STATUS"].includes(c)){code=400;body={detail:"Commande non supportée. Utilisez START, STOP ou STATUS."};why="Validated BEFORE acting → HTTPException(400).";}
+        else if(!mqtt){code=503;body={detail:"Broker MQTT non connecté."};why="send_command raised RuntimeError → caught → HTTPException(503).";}
+        else{const id="CMD-"+hex(10);body={status:"accepted",message:"Commande publiée sur MQTT.",topic:`factory/production-line-2/machine/${dev}/command`,correlation_id:id,command:c};
+          why="Published with QoS 0 on the command topic. ⚠️ accepted ≠ executed: the real confirmation is the device's ACK on …/ack (TP5).";}}
+    }
+  } else if(m==="GET"&&pathParts[2]==="commands"){code=405;body={detail:"Method Not Allowed"};why="The commands route only accepts POST. A GET that changes the machine? bro no 💀";}
+  else {code=404;body={detail:"Not Found"};why="No route matches this URL (check the spelling, e.g. /devices/MCH-007/telemetry/latest).";}
+  const col=code<300?"var(--g)":code<500?"var(--y)":"var(--r)";
+  const names={200:"OK",400:"Bad Request",404:"Not Found",405:"Method Not Allowed",422:"Unprocessable Entity",500:"Internal Server Error",503:"Service Unavailable"};
+  const st=document.getElementById("pst");st.textContent=`HTTP ${code} ${names[code]}`;st.style.color=col;
+  document.getElementById("pwhy").textContent=why;
+  document.getElementById("pout").textContent=JSON.stringify(body,null,2);
+}
+document.getElementById("send").onclick=send;
+</script>
+</body>
+</html>
