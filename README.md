@@ -13,6 +13,7 @@ Explained super simply, in English, with the French terms kept. Lock in fr 🙏�
 | 🎬 Narrated video (voice + animated slides) | [docs/v/tp8.mp4](docs/v/tp8.mp4) | TP8 explained step by step, starting with a refresher of TP3, TP4/5 and TP7 |
 | 📘 Résumé | [notes/TP8-resume.md](notes/TP8-resume.md) | Everything to know: files, code, routes, status codes, the previous TPs you need, the TP's verification questions answered |
 | ✅ MCQs + 🧠 open questions | [notes/TP8-quiz.md](notes/TP8-quiz.md) | 51 MCQs + 16 exam-style questions, with answers in clickable boxes |
+| 📄 Exam-style subject (FR) + answer key | [notes/TP8-sujet-type.md](notes/TP8-sujet-type.md) | Same format as the real written exams (1 h, /20, 4 exercises) |
 | 🕹️ Interactive site | [docs/index.html](docs/index.html) | Video, résumé, scored + shuffled quiz, flashcard questions, and an **API playground** that simulates every route and status code |
 
 **Study order:** video → résumé → quiz (aim 90%+) → open questions → playground.
