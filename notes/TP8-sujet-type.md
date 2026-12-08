@@ -91,6 +91,8 @@ Quelle valeur prend `limit` si on appelle `history("FR-05", 0)` ?
 
 **2.2** `GET` sert à **consulter** sans effet de bord ; `POST` sert à **déclencher une action** qui modifie le dispositif. Risque : un navigateur (préchargement), un cache, un robot d'indexation ou l'aperçu d'un lien peut appeler une URL `GET` tout seul, ou la répéter → le four s'arrêterait par accident.
 
+> ⚠️ **Remarque (lignes 2 et 6) :** ces réponses suivent la logique voulue par le TP (et sa question de vérification sur `/health`). Mais dans le code exact, `MQTTCommandPublisher` n'a **pas de callback `on_disconnect`** : `connected` passe à `True` au démarrage et ne repasse jamais à `False`. Si le broker s'arrête **après** le lancement de l'API, `/health` affiche encore `"mqtt": "healthy"`, et le POST répond `200 "accepted"` (paho ne lève pas d'exception, le message est simplement perdu). Si le broker est arrêté **avant** le lancement, `client.connect()` échoue et l'API ne démarre pas du tout. Correction : ajouter `on_disconnect` qui remet `self.connected = False`. À l'examen, donner la réponse attendue (degraded / 503) et ajouter cette remarque = points bonus.
+
 ### Exercice 3
 
 **3.1**

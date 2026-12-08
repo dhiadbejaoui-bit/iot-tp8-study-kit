@@ -353,6 +353,9 @@ status = &quot;healthy&quot; if mongo == mqtt == &quot;healthy&quot; else &quot;
 </code></pre>
 <p>➜ <strong>Exam classic:</strong> broker stopped, MongoDB OK →
 <code>{"status": "degraded", "services": {"mongodb": "healthy", "mqtt": "unavailable"}}</code></p>
+<blockquote>
+<p>🧠 Big-brain detail: the code has no <code>on_disconnect</code> callback, so <code>connected</code> never goes back to <code>False</code>. If the broker dies <strong>after</strong> the API started, <code>/health</code> would still say <code>healthy</code> and POST would still say <code>accepted</code>. If it is down <strong>before</strong> start, the API doesn't start at all. Give the expected answer (<code>degraded</code> / <code>503</code>), then mention this as a remark. Fix: an <code>on_disconnect</code> that sets <code>connected = False</code>.</p>
+</blockquote>
 <p><strong>e) POST <code>/commands</code> + Pydantic</strong></p>
 <pre><code class="language-python">class CommandRequest(BaseModel):
     command: str = Field(..., description=&quot;START, STOP ou STATUS&quot;)   # ... = required
