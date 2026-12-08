@@ -1,7 +1,7 @@
 import json
 Q=json.load(open("data/quiz.json"))
 L=["# 📝 TP8 — MCQs + open questions","","Try first, THEN open the answer. Peeking first = you're cooked 💀","",
-   f"**{len(Q['mcq'])} MCQs** (most on TP8, a few refreshers from TP1/3/4/5/6/7) + **{len(Q['open'])} open questions**.","",
+   f"**{len(Q['mcq'])} MCQs** (TP8 only) + **{len(Q['open'])} open questions**.","",
    "> Want it scored with instant feedback? Use the interactive site (see the README).","","## Part A — MCQs",""]
 for i,m in enumerate(Q["mcq"],1):
     L.append(f"**{i}. [{m['t']}] {m['q']}**\n")

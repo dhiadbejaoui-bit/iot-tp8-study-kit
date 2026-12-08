@@ -2,7 +2,7 @@
 
 Try first, THEN open the answer. Peeking first = you're cooked 💀
 
-**51 MCQs** (most on TP8, a few refreshers from TP1/3/4/5/6/7) + **16 open questions**.
+**38 MCQs** (TP8 only) + **15 open questions**.
 
 > Want it scored with instant feedback? Use the interactive site (see the README).
 
@@ -166,14 +166,14 @@ Try first, THEN open the answer. Peeking first = you're cooked 💀
 
 **14. [TP8] Which extra filter does `warnings()` add?**
 
-- A) "state": "FAULT"
+- A) "status": "degraded"
 - B) "state": "WARNING"
 - C) "status.warning": true
 - D) temperature > 80
 
 <details><summary>Show answer</summary>
 
-**B) "state": "WARNING"** — It reuses the TP3 state field: `{"device_id": ..., "state": "WARNING"}`.
+**B) "state": "WARNING"** — `find({"device_id": device_id, "state": "WARNING"})` — only the WARNING documents.
 </details>
 
 **15. [TP8] Which client_id does the API's MQTT publisher use?**
@@ -197,7 +197,7 @@ Try first, THEN open the answer. Peeking first = you're cooked 💀
 
 <details><summary>Show answer</summary>
 
-**B) To run the MQTT network loop in a background thread without blocking the API** — `loop_forever()` (TP7) blocks; `loop_start()` runs in the background.
+**B) To run the MQTT network loop in a background thread without blocking the API** — `loop_start()` runs the MQTT network loop in the background, so the API keeps answering HTTP requests.
 </details>
 
 **17. [TP8] In `_on_connect`, when is `self.connected` True?**
@@ -226,14 +226,14 @@ Try first, THEN open the answer. Peeking first = you're cooked 💀
 
 **19. [TP8] Which format looks like a correlation_id made by TP8?**
 
-- A) REQ-1A2B3C4D
+- A) MCH-007
 - B) CMD-3F9A0B12C4
-- C) MCH-007
-- D) 550e8400-e29b
+- C) aiot-restapi
+- D) factory/production-line-2
 
 <details><summary>Show answer</summary>
 
-**B) CMD-3F9A0B12C4** — `f"CMD-{uuid.uuid4().hex[:10].upper()}"` → CMD + 10 uppercase hex chars. REQ-… was TP5's keyboard publisher.
+**B) CMD-3F9A0B12C4** — `f"CMD-{uuid.uuid4().hex[:10].upper()}"` → CMD + 10 uppercase hex chars.
 </details>
 
 **20. [TP8] How is the command topic built for a given device?**
@@ -384,12 +384,12 @@ Try first, THEN open the answer. Peeking first = you're cooked 💀
 
 - A) The machine has stopped
 - B) The command was published on MQTT — NOT that the device executed it
-- C) The ACK was received
+- C) The device answered
 - D) The command was saved in MongoDB
 
 <details><summary>Show answer</summary>
 
-**B) The command was published on MQTT — NOT that the device executed it** — The real confirmation is the ACK on the …/ack topic (TP5).
+**B) The command was published on MQTT — NOT that the device executed it** — The API only publishes and returns. In the TP you check the real state change in the device's terminal (Terminal 2).
 </details>
 
 **33. [TP8] Which exception becomes HTTP 503 in the POST route?**
@@ -443,28 +443,16 @@ Try first, THEN open the answer. Peeking first = you're cooked 💀
 **37. [TP8] Which 3 programs must run to test TP8?**
 
 - A) Broker only
-- B) TP7 ingestion (mqtt_to_mongodb.py) + TP5 device (device_two_way.py) + uvicorn api:app
+- B) mqtt_to_mongodb.py (ingestion) + device_two_way.py (device) + uvicorn api:app
 - C) TP9 + TP10 + API
 - D) MongoDB Compass only
 
 <details><summary>Show answer</summary>
 
-**B) TP7 ingestion (mqtt_to_mongodb.py) + TP5 device (device_two_way.py) + uvicorn api:app** — Plus the Mosquitto broker and MongoDB running in the background.
+**B) mqtt_to_mongodb.py (ingestion) + device_two_way.py (device) + uvicorn api:app** — Step 4 of TP8: 3 terminals (plus the Mosquitto broker and MongoDB running in the background).
 </details>
 
-**38. [TP8] TP5's device reads `request_id`, TP8 sends `correlation_id`. Consequence?**
-
-- A) The device rejects the command
-- B) The device executes it but generates a new random request_id: the ACK can't be matched to the API call
-- C) The broker blocks it
-- D) Nothing changes
-
-<details><summary>Show answer</summary>
-
-**B) The device executes it but generates a new random request_id: the ACK can't be matched to the API call** — `data.get("request_id", str(uuid.uuid4()))` → fallback id. Fix: same field name on both sides.
-</details>
-
-**39. [TP8] Which is NOT in TP8's "towards production" list?**
+**38. [TP8] Which is NOT in TP8's "towards production" list?**
 
 - A) Rate limiting
 - B) Audit logging
@@ -476,157 +464,13 @@ Try first, THEN open the answer. Peeking first = you're cooked 💀
 **D) Kinesis streaming** — The list: authentication, authorization, TLS, rate limiting, secrets, audit logging.
 </details>
 
-**40. [TP7] Name of MongoDB database and collection used in TP7/TP8?**
-
-- A) iot / data
-- B) aiot_platform / telemetry
-- C) factory / machines
-- D) mch007 / readings
-
-<details><summary>Show answer</summary>
-
-**B) aiot_platform / telemetry** — Also `daily_summary` collection for the TP7 aggregates.
-</details>
-
-**41. [TP7] Why index the `timestamp` field?**
-
-- A) It's the _id
-- B) Queries sort and filter by time (latest, history, last 24h) → much faster
-- C) MongoDB requires it
-- D) To save disk space
-
-<details><summary>Show answer</summary>
-
-**B) Queries sort and filter by time (latest, history, last 24h) → much faster** — `collection.create_index("timestamp")`.
-</details>
-
-**42. [TP7] In an aggregation pipeline, `$group` is like…**
-
-- A) SQL WHERE
-- B) SQL GROUP BY
-- C) SQL JOIN
-- D) SQL ORDER BY
-
-<details><summary>Show answer</summary>
-
-**B) SQL GROUP BY** — `$match` filters (like WHERE), `$group` computes min/max/avg per device.
-</details>
-
-**43. [TP7] The ingestion service mqtt_to_mongodb.py…**
-
-- A) Publishes telemetry
-- B) Subscribes to the telemetry topic and inserts each message into MongoDB
-- C) Serves HTTP
-- D) Encrypts data
-
-<details><summary>Show answer</summary>
-
-**B) Subscribes to the telemetry topic and inserts each message into MongoDB** — It decouples the device from the database.
-</details>
-
-**44. [TP5] Which commands does the TP5 device support?**
-
-- A) ON, OFF
-- B) START, STOP, STATUS
-- C) START, STOP, RESET
-- D) GET, SET
-
-<details><summary>Show answer</summary>
-
-**B) START, STOP, STATUS** — RESET is only the optional challenge.
-</details>
-
-**45. [TP5] In TP5, what does the STATUS command do?**
-
-- A) Stops the machine
-- B) Doesn't change the state; just triggers an ACK
-- C) Resets the machine
-- D) Changes the sampling interval
-
-<details><summary>Show answer</summary>
-
-**B) Doesn't change the state; just triggers an ACK** — START → RUNNING, STOP → STOPPED, STATUS → ACK only.
-</details>
-
-**46. [TP5] On which topic does the device answer a command?**
-
-- A) …/telemetry
-- B) …/command
-- C) …/ack
-- D) …/event
-
-<details><summary>Show answer</summary>
-
-**C) …/ack** — ACK with status SUCCESS or REJECTED.
-</details>
-
-**47. [TP4] QoS 1 means…**
-
-- A) At most once
-- B) At least once (duplicates possible)
-- C) Exactly once
-- D) No delivery
-
-<details><summary>Show answer</summary>
-
-**B) At least once (duplicates possible)** — QoS 0 at most once · QoS 1 at least once · QoS 2 exactly once.
-</details>
-
-**48. [TP4] Two MQTT clients connect with the same client_id. What happens?**
-
-- A) Both work normally
-- B) The broker disconnects the older one: they keep kicking each other off
-- C) Messages are duplicated
-- D) The broker crashes
-
-<details><summary>Show answer</summary>
-
-**B) The broker disconnects the older one: they keep kicking each other off** — Why the API uses "aiot-restapi".
-</details>
-
-**49. [TP3] Why are FAULT conditions tested before WARNING in evaluate_state?**
-
-- A) Alphabetical order
-- B) So a critical case is never hidden by a less serious one
-- C) It's faster
-- D) WARNING doesn't exist
-
-<details><summary>Show answer</summary>
-
-**B) So a critical case is never hidden by a less serious one** — Hierarchy of rules.
-</details>
-
-**50. [TP6] Authentication vs authorization?**
-
-- A) Same thing
-- B) Authentication = who are you; authorization = what you're allowed to do
-- C) Authentication = encryption
-- D) Authorization = TLS
-
-<details><summary>Show answer</summary>
-
-**B) Authentication = who are you; authorization = what you're allowed to do** — In MQTT: password_file (authN), aclfile (authZ), TLS on 8883 (encryption).
-</details>
-
-**51. [TP1] MQTT wildcard `+` matches…**
-
-- A) All sub-levels
-- B) Exactly one level
-- C) Only numbers
-- D) Nothing
-
-<details><summary>Show answer</summary>
-
-**B) Exactly one level** — `#` = all levels below, only at the end of the topic.
-</details>
-
 ## Part B — Open questions (exam style)
 
 **1. Draw/describe the TP8 architecture and the role of each component.**
 
 <details><summary>Model answer</summary>
 
-Client (browser, mobile app, Swagger) → HTTP → FastAPI API. The API READS telemetry from MongoDB (filled by TP7's ingestion service that listens to MQTT) through TelemetryRepository, and SENDS commands to the device by publishing on the MQTT command topic via MQTTCommandPublisher. The device (TP5) executes and answers on the ack topic.
+Client (browser, mobile app, Swagger /docs) → HTTP → FastAPI (api.py). The API READS telemetry from MongoDB through TelemetryRepository (mongo_repository.py), and SENDS commands to the device by publishing on the MQTT command topic through MQTTCommandPublisher (mqtt_commands.py). config.py holds all the settings.
 </details>
 
 **2. Why separate mongo_repository.py from api.py instead of writing MongoDB queries in the routes?**
@@ -682,14 +526,14 @@ Query(...) declares a query parameter with default 20, ≥ 1 and ≤ 100; FastAP
 
 <details><summary>Model answer</summary>
 
-No. accepted only means the command was published on MQTT. The device may be offline (QoS 0, message may be lost). The confirmation is the ACK published by the device on …/ack (SUCCESS/REJECTED) with the matching id. An improvement: the API subscribes to the ack topic, or stores ACKs in MongoDB and exposes them.
+No. accepted only means the command was published on the MQTT command topic (with QoS 0 it can even be lost). The API does not wait for the device. In the TP you verify by watching the device change state in Terminal 2, then by reading the new telemetry (GET …/telemetry/latest).
 </details>
 
 **10. Why does MQTTCommandPublisher use client_id "aiot-restapi" and loop_start()?**
 
 <details><summary>Model answer</summary>
 
-A unique client_id is mandatory: if it were MCH-007 the broker would disconnect the device (same id). loop_start() runs the Paho network loop in a background thread so the API can keep handling HTTP requests (loop_forever would block).
+A unique client_id is mandatory: if it reused the device's id, the broker would disconnect one of them. loop_start() runs the Paho network loop in a background thread so the API keeps handling HTTP requests.
 </details>
 
 **11. How does the API send a command to a machine other than MCH-007?**
@@ -699,35 +543,28 @@ A unique client_id is mandatory: if it were MCH-007 the broker would disconnect 
 The topic is a template: factory/production-line-2/machine/{device_id}/command. send_command fills it with .format(device_id=device_id) using the path parameter of the URL, e.g. POST /devices/MCH-042/commands.
 </details>
 
-**12. Find the inconsistency between TP5's device and TP8's API in the command payload, and propose a fix.**
-
-<details><summary>Model answer</summary>
-
-TP5's on_message reads data.get("request_id", uuid4()) but TP8 sends "correlation_id". The device creates a random request_id, so the ACK cannot be matched with the API call. Fix: send "request_id" from the API (or both fields), or make the device read correlation_id too.
-</details>
-
-**13. Write the route that returns the last 5 WARNING events of MCH-007 and give the URL.**
+**12. Write the route that returns the last 5 WARNING events of MCH-007 and give the URL.**
 
 <details><summary>Model answer</summary>
 
 GET /devices/MCH-007/events/warnings?limit=5 → warning_events(device_id, limit) → repository.warnings(device_id, 5) → find({device_id, state: "WARNING"}).sort(timestamp, DESCENDING).limit(5); response {device_id, count, records}.
 </details>
 
-**14. What would you add to make this API production-ready?**
+**13. What would you add to make this API production-ready?**
 
 <details><summary>Model answer</summary>
 
-Authentication (API keys/JWT), authorization (who can send commands), TLS/HTTPS, rate limiting, secrets management (no passwords in config.py), audit logging of every command; also MQTT security from TP6 (TLS 8883, password, ACL) and QoS 1 for commands.
+Authentication (who calls the API), authorization (who may send commands), TLS/HTTPS, rate limiting, secrets management (no passwords in config.py), audit logging of every command.
 </details>
 
-**15. Give the curl command to stop MCH-007 with reason "maintenance".**
+**14. Give the curl command to stop MCH-007 with reason "maintenance".**
 
 <details><summary>Model answer</summary>
 
 curl -X POST http://127.0.0.1:8000/devices/MCH-007/commands -H "Content-Type: application/json" -d '{"command": "STOP", "reason": "maintenance"}'
 </details>
 
-**16. Add a route GET /devices/{device_id}/telemetry/count returning the number of documents. Which files do you modify?**
+**15. Add a route GET /devices/{device_id}/telemetry/count returning the number of documents. Which files do you modify?**
 
 <details><summary>Model answer</summary>
 

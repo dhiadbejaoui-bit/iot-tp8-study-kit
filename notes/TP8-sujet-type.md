@@ -4,7 +4,7 @@
 
 Nom et prénom : ______________________  Groupe : ______  Date : ______
 
-> **Contexte.** Un four industriel **FR-05** publie sa télémétrie (température, pression) via MQTT. Le service d'ingestion du TP7 l'enregistre dans MongoDB (`aiot_platform.telemetry`) et le four accepte les commandes `START`, `STOP` et `STATUS` (TP5). On expose maintenant ce four via l'API FastAPI du TP8 (`config.py`, `mongo_repository.py`, `mqtt_commands.py`, `api.py`).
+> **Contexte.** Un four industriel **FR-05** publie sa télémétrie (température, pression) via MQTT. Sa télémétrie est enregistrée dans MongoDB (`aiot_platform.telemetry`) et le four accepte les commandes `START`, `STOP` et `STATUS`. On expose maintenant ce four via l'API FastAPI du TP8 (`config.py`, `mongo_repository.py`, `mqtt_commands.py`, `api.py`).
 
 ---
 
@@ -59,9 +59,9 @@ Quelle valeur prend `limit` si on appelle `history("FR-05", 0)` ?
 
 ### Exercice 4 — De la requête au dispositif (4 pts)
 
-**4.1** L'API répond `{"status": "accepted", ...}` à une commande `STOP`. Peut-on affirmer que le four est arrêté ? Comment en être sûr ? *(2 pts)*
+**4.1** L'API répond `{"status": "accepted", ...}` à une commande `STOP`. Peut-on affirmer que le four est arrêté ? Comment le vérifier ? *(2 pts)*
 
-**4.2** On veut une nouvelle route qui renvoie les 10 derniers événements **FAULT** du four. Donner l'URL, la méthode HTTP, et indiquer quels fichiers modifier (avec le code principal). *(2 pts)*
+**4.2** On veut une nouvelle route qui renvoie le **nombre total de mesures** enregistrées pour un four. Donner l'URL, la méthode HTTP, et indiquer quels fichiers modifier (avec le code principal). *(2 pts)*
 
 **Total : ____ / 20**
 
@@ -106,21 +106,18 @@ limit = max(1, min(limit, 100))
 
 ### Exercice 4
 
-**4.1** **Non.** `"accepted"` signifie seulement que la commande a été **publiée sur MQTT** (avec QoS 0, elle peut même être perdue). La vraie confirmation est l'**accusé de réception (ACK)** publié par le four sur le topic `.../FR-05/ack` avec le statut `SUCCESS` ou `REJECTED` (TP5). On peut s'y abonner (`mosquitto_sub -t "factory/.../FR-05/ack"`), ou faire en sorte que l'API stocke et expose les ACK. *(Bonus : TP5 lit `request_id` alors que l'API envoie `correlation_id` ; il faut le même nom de champ pour relier l'ACK à la commande.)*
+**4.1** **Non.** `"accepted"` signifie seulement que l'API a **publié** la commande sur le topic de commande MQTT (avec QoS 0, elle peut même être perdue). L'API n'attend aucune confirmation du four. Pour vérifier : observer le changement d'état du dispositif dans son terminal (Terminal 2), puis relire la télémétrie avec `GET /devices/FR-05/telemetry/latest`.
 
-**4.2** `GET /devices/FR-05/events/faults?limit=10` (lecture, donc GET).
+**4.2** `GET /devices/FR-05/telemetry/count` (lecture, donc GET).
 - `mongo_repository.py` :
 ```python
-def faults(self, device_id, limit=20):
-    limit = max(1, min(limit, 100))
-    return list(self.collection.find({"device_id": device_id, "state": "FAULT"})
-                .sort("timestamp", DESCENDING).limit(limit))
+def count(self, device_id):
+    return self.collection.count_documents({"device_id": device_id})
 ```
 - `api.py` :
 ```python
-@app.get("/devices/{device_id}/events/faults")
-def fault_events(device_id: str, limit: int = Query(20, ge=1, le=100)):
-    docs = repository.faults(device_id, limit)
-    return {"device_id": device_id, "count": len(docs), "records": [serialize(d) for d in docs]}
+@app.get("/devices/{device_id}/telemetry/count")
+def telemetry_count(device_id: str):
+    return {"device_id": device_id, "count": repository.count(device_id)}
 ```
 La route ne touche jamais MongoDB directement : elle passe par le repository.
