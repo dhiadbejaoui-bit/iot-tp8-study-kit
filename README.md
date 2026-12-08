@@ -28,8 +28,9 @@ Explained super simply, in English, with the French terms kept. Lock in fr 🙏�
 ## 🌐 Turn on the website (once)
 
 1. Repo **Settings → Pages**
-2. **Build and deployment → Source: GitHub Actions**
-3. Push anything, or in the **Actions** tab click **Run workflow** (start a NEW run; re-running an old failed run may not work). The site goes live at the link above.
+2. **Build and deployment → Source: Deploy from a branch**
+3. **Branch: `main`**, folder **`/docs`** → **Save**
+4. Wait ~1 minute. The site goes live at the link above and updates by itself on every push.
 
 ## 🛠️ Rebuild (optional)
 
