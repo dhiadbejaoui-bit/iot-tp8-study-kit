@@ -29,7 +29,7 @@ Explained super simply, in English, with the French terms kept. Lock in fr 🙏�
 
 1. Repo **Settings → Pages**
 2. **Build and deployment → Source: GitHub Actions**
-3. Push anything (or re-run the workflow in the **Actions** tab). The site goes live at the link above.
+3. Push anything, or in the **Actions** tab click **Run workflow** (start a NEW run; re-running an old failed run may not work). The site goes live at the link above.
 
 ## 🛠️ Rebuild (optional)
 
